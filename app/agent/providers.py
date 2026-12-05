@@ -1,13 +1,13 @@
-"""Per-provider adapters for the agent loop.
+"""Gemini adapter for the agent loop.
 
-Each adapter keeps history in its provider's native JSON form (so it can be stored in
-Postgres and replayed unchanged, preserving Claude thinking blocks / Gemini thought
-signatures) and exposes the same four operations to app/agent/agent.py.
+History is kept in Gemini's native Content JSON so it can be stored in Postgres and replayed
+unchanged; this preserves the thought signatures Gemini needs across tool-calling turns.
 """
 from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from app import llm
 from app.agent.tools import TOOLS
@@ -22,41 +22,10 @@ class ToolCall:
 
 @dataclass
 class Step:
-    message: dict                      # assistant message to append to history
+    message: dict                      # model message to append to history
     text: str = ""
     tool_calls: list[ToolCall] = field(default_factory=list)
-    status: str = "done"               # done | tools | refusal | truncated | pause
-
-
-class AnthropicAdapter:
-    name = "anthropic"
-
-    def user_message(self, texts: list[str]) -> dict:
-        return {"role": "user", "content": [{"type": "text", "text": t} for t in texts]}
-
-    def call(self, system: str, history: list[dict], effort: str) -> Step:
-        resp = llm.anthropic_client().beta.messages.create(
-            model=llm.default_model(),
-            max_tokens=16000,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            tools=TOOLS,
-            messages=history,
-            output_config={"effort": effort},
-            betas=[llm.FALLBACK_BETA],
-            fallbacks="default",
-        )
-        msg = {"role": "assistant",
-               "content": [b.model_dump(mode="json", by_alias=True, exclude_none=True) for b in resp.content]}
-        text = "".join(b.text for b in resp.content if b.type == "text").strip()
-        calls = [ToolCall(b.id, b.name, b.input) for b in resp.content if b.type == "tool_use"]
-        status = {"refusal": "refusal", "max_tokens": "truncated", "pause_turn": "pause"}.get(resp.stop_reason)
-        return Step(msg, text, calls, status or ("tools" if calls else "done"))
-
-    def tool_results(self, results: list[tuple[ToolCall, str, bool]]) -> dict:
-        return {"role": "user", "content": [
-            {"type": "tool_result", "tool_use_id": c.id, "content": out, "is_error": err}
-            for c, out, err in results
-        ]}
+    status: str = "done"               # done | tools | refusal | truncated
 
 
 class GeminiAdapter:
@@ -111,12 +80,6 @@ class GeminiAdapter:
         return {"role": "user", "parts": parts}
 
 
-_ADAPTERS = {"anthropic": AnthropicAdapter, "gemini": GeminiAdapter}
-_cache: dict = {}
-
-
-def get_adapter():
-    name = llm.provider()
-    if name not in _cache:
-        _cache[name] = _ADAPTERS[name]()
-    return _cache[name]
+@lru_cache
+def get_adapter() -> GeminiAdapter:
+    return GeminiAdapter()

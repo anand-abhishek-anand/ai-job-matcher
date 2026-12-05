@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
-import anthropic
+import httpx
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -49,7 +49,7 @@ def enforce_limit(uid: str, kind: str, limit: int) -> None:
 
 
 def llm_errors(fn):
-    """Map LLM provider errors to useful HTTP responses."""
+    """Map Gemini errors to useful HTTP responses."""
     from google.genai import errors as genai_errors
 
     try:
@@ -63,16 +63,8 @@ def llm_errors(fn):
         if e.code in (401, 403) or (e.code == 400 and "API key" in str(e)):
             raise HTTPException(500, "Server is missing a valid GEMINI_API_KEY.")
         raise HTTPException(502, f"LLM error ({e.code}): {e.message}")
-    except anthropic.AuthenticationError:
-        raise HTTPException(500, "Server is missing a valid ANTHROPIC_API_KEY.")
-    except anthropic.RateLimitError:
-        raise HTTPException(503, "The LLM is rate limited right now; try again shortly.")
-    except anthropic.APIStatusError as e:
-        log.exception("Anthropic API error")
-        detail = e.message if e.status_code == 400 else f"LLM error ({e.status_code})."
-        raise HTTPException(502, detail)
-    except anthropic.APIConnectionError:
-        raise HTTPException(502, "Could not reach the LLM API.")
+    except httpx.TransportError:
+        raise HTTPException(502, "Could not reach the Gemini API.")
 
 
 @app.get("/", include_in_schema=False)

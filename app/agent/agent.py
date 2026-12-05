@@ -1,10 +1,10 @@
-"""Tool-calling job-matching agent (provider-agnostic manual loop).
+"""Tool-calling job-matching agent (manual loop over Gemini function calling).
 
 Memory model:
   * Long-term: the user's resume profile + saved preferences (Postgres). Injected at the
     start of every user turn, so they carry across conversations.
   * Short-term: the conversation's raw message history (Postgres, append-only, stored in
-    the provider's native format).
+    Gemini's native Content format).
 """
 from __future__ import annotations
 

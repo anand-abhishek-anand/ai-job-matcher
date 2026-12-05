@@ -10,9 +10,8 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql://jobs:jobs@localhost:5432/jobs"
 
-    # LLM provider: "gemini" (free tier; reads GEMINI_API_KEY) or "anthropic" (reads ANTHROPIC_API_KEY).
-    llm_provider: str = "gemini"
-    llm_model: str | None = None    # None = provider default (see app/llm.py DEFAULT_MODELS)
+    # Gemini (free tier). The google-genai SDK reads GEMINI_API_KEY from the environment.
+    llm_model: str | None = None    # None = app/llm.py DEFAULT_MODEL
     judge_model: str | None = None  # None = same as llm_model
     agent_effort: str = "medium"    # low | medium | high | xhigh | max
     max_agent_steps: int = 8

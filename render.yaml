@@ -9,8 +9,6 @@ services:
         fromDatabase:
           name: jobmatch-db
           property: connectionString
-      - key: LLM_PROVIDER
-        value: gemini
       - key: GEMINI_API_KEY
         sync: false
       - key: ADMIN_TOKEN
