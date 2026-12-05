@@ -1,0 +1,19 @@
+{
+  "name": "Priya Raman",
+  "email": "priya.raman.dev@example.com",
+  "phone": "+91 98765 43210",
+  "location": "Bengaluru, India",
+  "summary": "Backend engineer with 4 years building data-heavy APIs in Python and Go.",
+  "total_years_experience": 4.3,
+  "skills": ["Python", "Go", "FastAPI", "Django", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS", "gRPC", "CI/CD"],
+  "experience": [
+    {"title": "Software Engineer II", "company": "Razorlite Payments"},
+    {"title": "Software Engineer", "company": "Cloudnest Labs"},
+    {"title": "Software Engineering Intern", "company": "Cloudnest Labs"}
+  ],
+  "education": [
+    {"institution": "National Institute of Technology, Trichy", "degree": "B.Tech", "field_of_study": "Computer Science", "graduation_year": 2020}
+  ],
+  "certifications": ["AWS Certified Developer – Associate"],
+  "desired_roles": ["Senior Backend Engineer"]
+}

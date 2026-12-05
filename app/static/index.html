@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobMatch Agent</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #5d6673; --border: #dde1e6;
+    --accent: #2f5bd3; --accent-text: #ffffff; --chip: #eef2fb; --good: #1f7a4d; --bad: #b3392f;
+    --user-bubble: #2f5bd3; --user-text: #fff; --bot-bubble: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111418; --panel: #1a1e24; --text: #e6e9ee; --muted: #9aa3ae; --border: #2c323a;
+      --accent: #6d8ff0; --accent-text: #0d1117; --chip: #232a36; --good: #4cc38a; --bad: #f07b70;
+      --user-bubble: #3a5bc7; --user-text: #fff; --bot-bubble: #1a1e24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--panel); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; }
+  nav { display: flex; gap: 4px; }
+  nav button { background: none; border: 0; padding: 8px 12px; border-radius: 8px; color: var(--muted); cursor: pointer; font: inherit; }
+  nav button.active { background: var(--chip); color: var(--text); font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+  section { display: none; } section.active { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  input, select, textarea { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  button.primary { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.secondary { background: var(--chip); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; font-size: 13px; }
+  .chip.good { color: var(--good); } .chip.bad { color: var(--bad); }
+  #chatlog { min-height: 320px; max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+  .msg.user { align-self: flex-end; background: var(--user-bubble); color: var(--user-text); border: 0; }
+  .msg.bot { align-self: flex-start; background: var(--bot-bubble); }
+  .msg.bot p { margin: 6px 0; } .msg.bot ul { padding-left: 20px; margin: 6px 0; }
+  .tools { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .joblink { color: var(--accent); cursor: pointer; text-decoration: underline; }
+  #chatform { display: flex; gap: 8px; margin-top: 12px; }
+  #chatform textarea { flex: 1; resize: vertical; min-height: 44px; }
+  .job h3 { margin: 0 0 4px; font-size: 16px; }
+  .job .desc { color: var(--muted); font-size: 14px; margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .stat { font-size: 22px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  dialog { border: 1px solid var(--border); border-radius: 12px; background: var(--panel); color: var(--text); max-width: min(720px, 92vw); width: 100%; }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  pre { white-space: pre-wrap; font-size: 13px; }
+  @media (max-width: 600px) { .msg { max-width: 100%; } header { padding: 10px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>JobMatch Agent</h1>
+  <nav>
+    <button data-tab="chat" class="active">Chat</button>
+    <button data-tab="search">Search</button>
+    <button data-tab="profile">Profile</button>
+    <button data-tab="stats">Stats</button>
+  </nav>
+</header>
+<main>
+  <section id="chat" class="active">
+    <div class="card">
+      <div class="row" style="justify-content: space-between">
+        <span class="muted">Ask for jobs, upload a resume in Profile, or tell me your preferences. I remember them across chats.</span>
+        <button class="secondary" id="newchat">New chat</button>
+      </div>
+      <div id="chatlog"></div>
+      <form id="chatform">
+        <textarea id="chatinput" placeholder="e.g. Find remote senior backend roles that fit my resume" required></textarea>
+        <button class="primary" id="chatsend">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="search">
+    <div class="card">
+      <form id="searchform" class="row">
+        <input id="q" placeholder="python data engineer airflow" style="flex: 1; min-width: 200px" required>
+        <input id="loc" placeholder="Location" style="width: 140px">
+        <select id="mode">
+          <option value="hybrid_rerank">Hybrid + re-rank</option>
+          <option value="hybrid">Hybrid (RRF)</option>
+          <option value="vector">Vector only</option>
+          <option value="lexical">Keyword only</option>
+        </select>
+        <label class="muted"><input type="checkbox" id="remote"> Remote</label>
+        <button class="primary">Search</button>
+      </form>
+      <div class="muted" id="timings" style="margin-top: 8px"></div>
+    </div>
+    <div id="results"></div>
+  </section>
+
+  <section id="profile">
+    <div class="card">
+      <h3 style="margin-top: 0">Resume</h3>
+      <form id="resumeform" class="row">
+        <input type="file" id="resumefile" accept=".pdf,.docx,.txt" required>
+        <button class="primary" id="resumebtn">Upload &amp; parse</button>
+      </form>
+      <p class="muted">Parsed into structured JSON by an LLM and stored only for your anonymous session. On Gemini's free tier, Google may use submitted text to improve its products, so don't upload someone else's resume.</p>
+      <div id="profileview"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top: 0">Saved preferences (agent memory)</h3>
+      <div id="prefs"></div>
+      <form id="prefform" class="row" style="margin-top: 8px">
+        <input id="prefkey" placeholder="key, e.g. preferred_location" required>
+        <input id="prefval" placeholder="value, e.g. Bengaluru" required>
+        <button class="secondary">Save</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="card"><div class="grid" id="statgrid"></div></div>
+    <div class="card"><table id="stattable"></table></div>
+  </section>
+</main>
+
+<dialog id="jobdialog">
+  <div id="jobdialogbody"></div>
+  <div class="row" style="justify-content: flex-end; margin-top: 12px">
+    <button class="secondary" id="matchbtn">Why does this match me?</button>
+    <button class="primary" onclick="document.getElementById('jobdialog').close()">Close</button>
+  </div>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+let userId = store.get("jm_user");
+let conversationId = store.get("jm_conv");
+let currentJobId = null;
+
+async function api(path, opts = {}) {
+  const headers = opts.headers || {};
+  if (userId) headers["X-User-Id"] = userId;
+  if (opts.json) { headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(opts.json); }
+  const res = await fetch(path, {...opts, headers});
+  if (res.status === 401 && !opts._retried) { await newSession(); return api(path, {...opts, _retried: true}); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+  return data;
+}
+async function newSession() {
+  const r = await fetch("/api/session", {method: "POST"}).then((r) => r.json());
+  userId = r.user_id; store.set("jm_user", userId);
+  conversationId = null; store.del("jm_conv");
+}
+async function ensureSession() { if (!userId) await newSession(); }
+
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("active", x === b));
+  document.querySelectorAll("main section").forEach((s) => s.classList.toggle("active", s.id === b.dataset.tab));
+  if (b.dataset.tab === "profile") loadProfile();
+  if (b.dataset.tab === "stats") loadStats();
+});
+
+// ---------- chat ----------
+function linkify(html) {
+  // Unwrap links the model may invent that don't point to a real web page.
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  tmp.querySelectorAll("a").forEach((a) => {
+    if (!/^https?:\/\//i.test(a.getAttribute("href") || "")) a.replaceWith(...a.childNodes);
+    else { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  return tmp.innerHTML.replace(/\[#(\d+)\]/g, '<span class="joblink" data-job="$1">[#$1]</span>');
+}
+function addMsg(role, text, toolCalls) {
+  const div = document.createElement("div");
+  div.className = "msg " + (role === "user" ? "user" : "bot");
+  if (role === "user") div.textContent = text;
+  else {
+    div.innerHTML = linkify(DOMPurify.sanitize(marked.parse(text || "")));
+    if (toolCalls && toolCalls.length) {
+      const t = document.createElement("div");
+      t.className = "tools";
+      t.textContent = "Tools used: " + toolCalls.map((c) => c.name + (c.error ? " (error)" : "")).join(", ");
+      div.appendChild(t);
+    }
+  }
+  $("chatlog").appendChild(div);
+  $("chatlog").scrollTop = $("chatlog").scrollHeight;
+  return div;
+}
+$("chatlog").addEventListener("click", (e) => { const id = e.target.dataset?.job; if (id) openJob(id); });
+$("chatinput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatform").requestSubmit(); }
+});
+$("chatform").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $("chatinput").value.trim();
+  if (!text) return;
+  await ensureSession();
+  $("chatinput").value = ""; $("chatsend").disabled = true;
+  addMsg("user", text);
+  const pending = addMsg("bot", "_Thinking..._");
+  try {
+    const r = await api("/api/chat", {method: "POST", json: {message: text, conversation_id: conversationId}});
+    conversationId = r.conversation_id; store.set("jm_conv", conversationId);
+    pending.remove(); addMsg("bot", r.reply, r.tool_calls);
+  } catch (err) {
+    pending.remove(); addMsg("bot", "**Error:** " + err.message);
+  } finally { $("chatsend").disabled = false; }
+};
+$("newchat").onclick = () => { conversationId = null; store.del("jm_conv"); $("chatlog").innerHTML = ""; };
+
+async function restoreChat() {
+  if (!userId || !conversationId) return;
+  try {
+    const c = await api(`/api/conversations/${conversationId}`);
+    c.transcript.forEach((m) => addMsg(m.role, m.text, m.tool_calls));
+  } catch { conversationId = null; store.del("jm_conv"); }
+}
+
+// ---------- search ----------
+function salary(j) {
+  if (!j.salary_min && !j.salary_max) return "";
+  const f = (n) => "$" + Math.round(Number(n) / 1000) + "k";
+  return `${f(j.salary_min || j.salary_max)}-${f(j.salary_max || j.salary_min)}`;
+}
+function jobCard(j) {
+  return `<div class="card job">
+    <h3><span class="joblink" data-job="${j.id}">${esc(j.title)}</span></h3>
+    <div class="muted">${esc(j.company)} · ${esc(j.location)}${j.remote ? " · Remote" : ""}${j.experience_level ? " · " + esc(j.experience_level) : ""} ${salary(j) ? " · " + salary(j) : ""} · score ${j.score}</div>
+    <div class="desc">${esc((j.description || "").slice(0, 280))}...</div>
+  </div>`;
+}
+$("results").addEventListener("click", (e) => { const id = e.target.dataset?.job; if (id) openJob(id); });
+$("searchform").onsubmit = async (e) => {
+  e.preventDefault();
+  const params = new URLSearchParams({q: $("q").value, mode: $("mode").value, remote_only: $("remote").checked, limit: 15});
+  if ($("loc").value) params.set("location", $("loc").value);
+  $("results").innerHTML = '<p class="muted">Searching...</p>';
+  try {
+    const r = await api("/api/search?" + params);
+    $("timings").textContent = Object.entries(r.timings_ms).map(([k, v]) => `${k}: ${v} ms`).join(" · ");
+    $("results").innerHTML = r.jobs.length ? r.jobs.map(jobCard).join("") : '<p class="muted">No results.</p>';
+  } catch (err) { $("results").innerHTML = `<p class="muted">Error: ${esc(err.message)}</p>`; }
+};
+
+// ---------- job dialog + explanation ----------
+async function openJob(id) {
+  currentJobId = id;
+  $("jobdialogbody").innerHTML = '<p class="muted">Loading...</p>';
+  $("jobdialog").showModal();
+  try {
+    const j = await api(`/api/jobs/${id}`);
+    $("jobdialogbody").innerHTML = `<h3 style="margin-top:0">${esc(j.title)}</h3>
+      <div class="muted">${esc(j.company)} · ${esc(j.location)} ${salary(j) ? " · " + salary(j) : ""}</div>
+      ${j.url ? `<p><a href="${esc(j.url)}" target="_blank" rel="noopener">Original posting</a></p>` : ""}
+      <pre>${esc(j.description)}</pre><div id="matchout"></div>`;
+  } catch (err) { $("jobdialogbody").textContent = err.message; }
+}
+$("matchbtn").onclick = async () => {
+  await ensureSession();
+  const out = $("matchout"); if (!out) return;
+  out.innerHTML = '<p class="muted">Comparing with your resume...</p>';
+  try {
+    const r = await api(`/api/match/${currentJobId}`);
+    const c = r.comparison;
+    out.innerHTML = `<div class="card"><b>Match score: ${c.match_score ?? "n/a"}/100</b>
+      <div>${c.matched_skills.map((s) => `<span class="chip good">${esc(s)}</span>`).join("")}</div>
+      <div>${c.missing_skills.map((s) => `<span class="chip bad">${esc(s)}</span>`).join("")}</div>
+      ${DOMPurify.sanitize(marked.parse(r.explanation))}</div>`;
+  } catch (err) { out.innerHTML = `<p class="muted">${esc(err.message)}</p>`; }
+};
+
+// ---------- profile ----------
+async function loadProfile() {
+  await ensureSession();
+  const r = await api("/api/profile");
+  const p = r.profile;
+  $("profileview").innerHTML = p ? `<div><b>${esc(p.name || "")}</b> <span class="muted">${esc(p.location || "")} · ${p.total_years_experience ?? "?"} yrs</span></div>
+    <p>${esc(p.summary || "")}</p>
+    <div>${(p.skills || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+    <details style="margin-top:8px"><summary class="muted">Structured JSON</summary><pre>${esc(JSON.stringify(p, null, 2))}</pre></details>`
+    : '<p class="muted">No resume uploaded yet.</p>';
+  renderPrefs(r.preferences);
+}
+function renderPrefs(prefs) {
+  const keys = Object.keys(prefs || {});
+  $("prefs").innerHTML = keys.length ? keys.map((k) => `<span class="chip">${esc(k)}: ${esc(prefs[k])}
+     <a href="#" data-del="${esc(k)}" title="Forget">✕</a></span>`).join("") : '<p class="muted">Nothing saved yet. Tell the agent your preferences in chat.</p>';
+}
+$("prefs").addEventListener("click", async (e) => {
+  const k = e.target.dataset?.del; if (!k) return; e.preventDefault();
+  renderPrefs((await api(`/api/preferences/${encodeURIComponent(k)}`, {method: "DELETE"})).preferences);
+});
+$("prefform").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await api("/api/preferences", {method: "PUT", json: {key: $("prefkey").value, value: $("prefval").value}});
+  $("prefkey").value = $("prefval").value = ""; renderPrefs(r.preferences);
+};
+$("resumeform").onsubmit = async (e) => {
+  e.preventDefault();
+  await ensureSession();
+  const fd = new FormData(); fd.append("file", $("resumefile").files[0]);
+  $("resumebtn").disabled = true; $("profileview").innerHTML = '<p class="muted">Parsing resume...</p>';
+  try { await api("/api/resume", {method: "POST", body: fd}); await loadProfile(); }
+  catch (err) { $("profileview").innerHTML = `<p class="muted">Error: ${esc(err.message)}</p>`; }
+  finally { $("resumebtn").disabled = false; }
+};
+
+// ---------- stats ----------
+async function loadStats() {
+  const s = await api("/api/stats");
+  $("statgrid").innerHTML = [
+    ["Jobs indexed", s.jobs.total], ["Embedded", s.jobs.embedded], ["Users", s.users], ["Active users", s.active_users],
+  ].map(([k, v]) => `<div><div class="muted">${k}</div><div class="stat">${Number(v).toLocaleString()}</div></div>`).join("");
+  $("stattable").innerHTML = "<tr><th>Kind</th><th>Queries</th><th>p50 ms</th><th>p95 ms</th></tr>" +
+    s.by_kind.map((r) => `<tr><td>${esc(r.kind)}</td><td>${r.queries}</td><td>${r.p50_ms}</td><td>${r.p95_ms}</td></tr>`).join("");
+}
+
+restoreChat();
+</script>
+</body>
+</html>

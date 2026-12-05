@@ -1,0 +1,19 @@
+{
+  "name": "Marcus Bell",
+  "email": "marcus.bell@example.org",
+  "phone": "(312) 555-0188",
+  "location": "Chicago, IL",
+  "summary": "Data analyst who turns messy operational data into dashboards.",
+  "total_years_experience": 6.3,
+  "skills": ["SQL", "Python", "pandas", "Tableau", "Power BI", "dbt", "Snowflake", "Excel", "A/B testing", "forecasting", "statistics"],
+  "experience": [
+    {"title": "Senior Data Analyst", "company": "Northline Logistics"},
+    {"title": "Data Analyst", "company": "Brightway Retail"}
+  ],
+  "education": [
+    {"institution": "University of Illinois Chicago", "degree": "M.S.", "field_of_study": "Business Analytics", "graduation_year": 2018},
+    {"institution": "Marquette University", "degree": "B.A.", "field_of_study": "Economics", "graduation_year": 2016}
+  ],
+  "certifications": [],
+  "desired_roles": []
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Elena Garcia",
+  "email": "elena.garcia.rn@example.net",
+  "phone": null,
+  "location": "Austin, Texas",
+  "summary": "Registered nurse seeking an ICU position.",
+  "total_years_experience": 5.0,
+  "skills": ["Patient care", "IV therapy", "Epic", "Medication administration", "Wound care", "HIPAA compliance"],
+  "experience": [
+    {"title": "Registered Nurse – Medical/Surgical Unit", "company": "St. Luke's Community Hospital"}
+  ],
+  "education": [
+    {"institution": "The University of Texas at Austin", "degree": "Bachelor of Science in Nursing (BSN)", "field_of_study": "Nursing", "graduation_year": 2019}
+  ],
+  "certifications": ["Registered Nurse (Texas)", "BLS", "ACLS", "CCRN"],
+  "desired_roles": ["ICU Registered Nurse"]
+}

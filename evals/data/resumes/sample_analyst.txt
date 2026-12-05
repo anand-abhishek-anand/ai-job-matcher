@@ -1,0 +1,19 @@
+Marcus Bell
+Chicago, IL  •  (312) 555-0188  •  marcus.bell@example.org
+
+Data analyst who turns messy operational data into dashboards that people actually use.
+
+Experience
+Senior Data Analyst, Northline Logistics — Chicago, IL (March 2021 – January 2025)
+  • Own weekly supply-chain KPI dashboards in Tableau used by 40+ managers
+  • Built SQL + dbt models in Snowflake that replaced 30 manual Excel reports
+  • Ran A/B tests on routing rules, saving $1.2M per year
+
+Data Analyst, Brightway Retail — Milwaukee, WI (Aug 2018 – Feb 2021)
+  • Forecasting and inventory analysis in Python (pandas) and Excel
+
+Education
+M.S. Business Analytics, University of Illinois Chicago, 2018
+B.A. Economics, Marquette University, 2016
+
+Skills: SQL, Python, pandas, Tableau, Power BI, dbt, Snowflake, Excel, A/B testing, forecasting, statistics

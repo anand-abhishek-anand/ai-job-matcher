@@ -1,0 +1,26 @@
+PRIYA RAMAN
+Bengaluru, India | priya.raman.dev@example.com | +91 98765 43210
+
+SUMMARY
+Backend engineer with 4 years building data-heavy APIs in Python and Go. Looking for a Senior Backend Engineer role.
+
+SKILLS
+Python, Go, FastAPI, Django, PostgreSQL, Redis, Kafka, Docker, Kubernetes, AWS, gRPC, CI/CD
+
+EXPERIENCE
+Software Engineer II — Razorlite Payments, Bengaluru            Jul 2022 – Oct 2024
+- Designed an event-driven settlement service on Kafka handling 2M events/day
+- Cut p95 API latency from 480 ms to 120 ms with Redis caching and query tuning
+
+Software Engineer — Cloudnest Labs, Pune                       Jun 2020 – Jun 2022
+- Built REST and gRPC microservices in Go and Django for a logistics platform
+- Migrated deployments to Kubernetes on AWS EKS
+
+Software Engineering Intern — Cloudnest Labs, Pune               Jan 2020 – May 2020
+- Wrote internal tooling in Python
+
+EDUCATION
+B.Tech, Computer Science — National Institute of Technology, Trichy, 2020
+
+CERTIFICATIONS
+AWS Certified Developer – Associate
