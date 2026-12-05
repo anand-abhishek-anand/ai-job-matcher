@@ -1,0 +1,38 @@
+{
+  "name": "Daniel Okafor",
+  "email": "daniel.okafor@example.com",
+  "phone": "+234 803 555 0199",
+  "location": "Lagos, Nigeria",
+  "total_years_experience": 8.0,
+  "skills": [
+    "Financial reporting",
+    "IFRS",
+    "Excel",
+    "QuickBooks",
+    "SAP",
+    "Budgeting",
+    "Auditing"
+  ],
+  "experience": [
+    {
+      "title": "Senior Accountant",
+      "company": "Greenfield Holdings"
+    },
+    {
+      "title": "Accounts Officer",
+      "company": "Unity Microfinance Bank"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Lagos",
+      "degree": "B.Sc.",
+      "field_of_study": "Accounting",
+      "graduation_year": 2015
+    }
+  ],
+  "certifications": [
+    "ACCA",
+    "ICAN (Chartered Accountant)"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Kenji Watanabe",
+  "email": "kenji.w@example.jp",
+  "phone": "+81 90-5555-0134",
+  "location": "Tokyo, Japan",
+  "total_years_experience": 9.0,
+  "skills": [
+    "Java",
+    "Spring Boot",
+    "MySQL",
+    "Redis",
+    "Kubernetes",
+    "Oracle"
+  ],
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Rakuten"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "NTT Data"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Osaka University",
+      "degree": "B.Eng.",
+      "field_of_study": "Information Engineering",
+      "graduation_year": 2016
+    }
+  ],
+  "certifications": [
+    "Oracle Certified Professional, Java SE 11 Developer"
+  ]
+}

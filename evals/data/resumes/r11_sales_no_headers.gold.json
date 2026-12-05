@@ -1,0 +1,34 @@
+{
+  "name": "Jennifer Alvarez",
+  "email": "jen.alvarez@example.com",
+  "phone": "(305) 555-0175",
+  "location": "Miami, FL",
+  "total_years_experience": 6.5,
+  "skills": [
+    "Salesforce",
+    "B2B sales",
+    "Negotiation",
+    "HubSpot",
+    "Cold outreach",
+    "Pipeline management"
+  ],
+  "experience": [
+    {
+      "title": "Account Executive",
+      "company": "Brightline SaaS"
+    },
+    {
+      "title": "Sales Development Representative",
+      "company": "Leadly"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Florida International University",
+      "degree": "B.B.A.",
+      "field_of_study": "Marketing",
+      "graduation_year": 2018
+    }
+  ],
+  "certifications": []
+}

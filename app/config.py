@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     embedding_dim: int = 384
     reranker_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
     model_cache_dir: str = "/models"
+    embed_doc_chars: int = 1000     # description chars embedded per job (cost grows with length)
+    embed_batch_size: int = 8       # small batches avoid padding everything to the longest doc
     warm_models: bool = True
 
     # Retrieval

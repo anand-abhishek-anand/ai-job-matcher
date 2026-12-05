@@ -7,7 +7,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
-import httpx
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -63,8 +62,8 @@ def llm_errors(fn):
         if e.code in (401, 403) or (e.code == 400 and "API key" in str(e)):
             raise HTTPException(500, "Server is missing a valid GEMINI_API_KEY.")
         raise HTTPException(502, f"LLM error ({e.code}): {e.message}")
-    except httpx.TransportError:
-        raise HTTPException(502, "Could not reach the Gemini API.")
+    except llm.LLMUnavailable as e:
+        raise HTTPException(502, str(e))
 
 
 @app.get("/", include_in_schema=False)

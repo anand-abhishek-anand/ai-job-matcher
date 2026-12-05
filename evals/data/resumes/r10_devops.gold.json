@@ -1,0 +1,40 @@
+{
+  "name": "Tomasz Nowak",
+  "email": "tomasz.nowak@example.pl",
+  "phone": "+48 600 555 210",
+  "location": "Kraków, Poland",
+  "total_years_experience": 7.7,
+  "skills": [
+    "Kubernetes",
+    "Terraform",
+    "AWS",
+    "Docker",
+    "Linux",
+    "Ansible",
+    "Prometheus",
+    "Grafana",
+    "GitHub Actions"
+  ],
+  "experience": [
+    {
+      "title": "DevOps Engineer",
+      "company": "Cloudforge"
+    },
+    {
+      "title": "System Administrator",
+      "company": "Comarch"
+    }
+  ],
+  "education": [
+    {
+      "institution": "AGH University of Krakow",
+      "degree": "M.Sc.",
+      "field_of_study": "Computer Science",
+      "graduation_year": 2017
+    }
+  ],
+  "certifications": [
+    "AWS Certified Solutions Architect – Associate",
+    "Certified Kubernetes Administrator (CKA)"
+  ]
+}

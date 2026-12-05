@@ -108,3 +108,13 @@ def test_score_resume():
     assert s["phone"]["correct"] and s["total_years_experience"]["correct"]
     assert not s["skills"]["correct"]  # F1 = 0.667 < 0.8
     assert s["experience"]["correct"] and s["education"]["correct"]
+
+
+def test_network_errors_detected_for_httpx_and_forks():
+    from app.llm import _is_network_error
+
+    class TransportError(Exception): ...
+    class ConnectError(TransportError): ...
+
+    assert _is_network_error(ConnectError("dns"))
+    assert not _is_network_error(ValueError("bad"))

@@ -1,0 +1,37 @@
+{
+  "name": "Rajesh Kumar",
+  "email": "rajesh.k.mech@example.com",
+  "phone": "98220 55501",
+  "location": "Pune, India",
+  "total_years_experience": 6.8,
+  "skills": [
+    "SolidWorks",
+    "AutoCAD",
+    "ANSYS",
+    "GD&T",
+    "Six Sigma",
+    "Lean manufacturing"
+  ],
+  "experience": [
+    {
+      "title": "Design Engineer",
+      "company": "Kirloskar Pumps"
+    },
+    {
+      "title": "Graduate Engineer Trainee",
+      "company": "Tata Motors"
+    }
+  ],
+  "education": [
+    {
+      "institution": "College of Engineering Pune",
+      "degree": "B.E.",
+      "field_of_study": "Mechanical Engineering",
+      "graduation_year": 2016
+    }
+  ],
+  "certifications": [
+    "Six Sigma Green Belt",
+    "Certified SolidWorks Professional (CSWP)"
+  ]
+}

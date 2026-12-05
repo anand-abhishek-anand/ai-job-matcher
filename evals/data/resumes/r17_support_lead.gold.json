@@ -1,0 +1,35 @@
+{
+  "name": "Fatima Zahra El Amrani",
+  "email": "fatima.elamrani@example.ma",
+  "phone": "+212 661 555 024",
+  "location": "Casablanca, Morocco",
+  "total_years_experience": 5.8,
+  "skills": [
+    "Zendesk",
+    "Customer service",
+    "Team leadership",
+    "CRM",
+    "French",
+    "English",
+    "Arabic"
+  ],
+  "experience": [
+    {
+      "title": "Customer Support Team Lead",
+      "company": "Teleperformance"
+    },
+    {
+      "title": "Customer Support Agent",
+      "company": "Webhelp"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Université Hassan II",
+      "degree": "Licence",
+      "field_of_study": "Langues Étrangères Appliquées",
+      "graduation_year": 2018
+    }
+  ],
+  "certifications": []
+}

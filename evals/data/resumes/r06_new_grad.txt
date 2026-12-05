@@ -1,0 +1,16 @@
+Mei Lin
+Singapore · mei.lin.sg@example.com
+
+Recent data science graduate looking for a Junior Data Analyst role.
+
+Internship
+Data Science Intern, Shopnest — May 2024 to Aug 2024
+Built a churn model in Python (pandas, scikit-learn) and a Tableau dashboard for the CRM team.
+
+Education
+B.Sc. Data Science and Analytics, National University of Singapore, 2024
+
+Certifications
+Google Data Analytics Certificate
+
+Skills: Python, pandas, scikit-learn, SQL, Tableau, Statistics

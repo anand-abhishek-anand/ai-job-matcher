@@ -1,0 +1,36 @@
+{
+  "name": "Ahmed Siddiqui",
+  "email": "ahmed.siddiqui.ce@example.pk",
+  "phone": "+92 300 5550177",
+  "location": "Karachi, Pakistan",
+  "total_years_experience": 7.5,
+  "skills": [
+    "AutoCAD",
+    "Primavera P6",
+    "STAAD Pro",
+    "Quantity surveying",
+    "Project management"
+  ],
+  "experience": [
+    {
+      "title": "Project Engineer",
+      "company": "Descon Engineering"
+    },
+    {
+      "title": "Site Engineer",
+      "company": "Habib Construction"
+    }
+  ],
+  "education": [
+    {
+      "institution": "NED University of Engineering and Technology",
+      "degree": "B.E.",
+      "field_of_study": "Civil Engineering",
+      "graduation_year": 2017
+    }
+  ],
+  "certifications": [
+    "PMP",
+    "PEC Registered Engineer"
+  ]
+}

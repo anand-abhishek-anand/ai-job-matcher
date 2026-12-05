@@ -1,0 +1,37 @@
+{
+  "name": "Hannah Becker",
+  "email": "hannah.becker@example.de",
+  "phone": "+49 151 5555 0198",
+  "location": "Berlin, Germany",
+  "total_years_experience": 6.4,
+  "skills": [
+    "Google Ads",
+    "Meta Ads",
+    "SEO",
+    "SEM",
+    "Google Analytics",
+    "A/B testing",
+    "Excel"
+  ],
+  "experience": [
+    {
+      "title": "Performance Marketing Manager",
+      "company": "Zalando"
+    },
+    {
+      "title": "Online Marketing Specialist",
+      "company": "Delivery Hero"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Humboldt University of Berlin",
+      "degree": "M.A.",
+      "field_of_study": "Marketing",
+      "graduation_year": 2018
+    }
+  ],
+  "certifications": [
+    "Google Ads Search Certification"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Mike O'Brien",
+  "email": "mobrien.electric@example.ie",
+  "phone": "087 555 1234",
+  "location": "Dublin, Ireland",
+  "total_years_experience": 10.0,
+  "skills": [
+    "Industrial wiring",
+    "PLC programming",
+    "Fault finding",
+    "AutoCAD Electrical",
+    "Blueprint reading"
+  ],
+  "experience": [
+    {
+      "title": "Electrician",
+      "company": "Kirby Group Engineering"
+    }
+  ],
+  "education": [
+    {
+      "institution": "SOLAS",
+      "degree": "Level 6 Advanced Certificate",
+      "field_of_study": "Electrical Apprenticeship",
+      "graduation_year": 2014
+    }
+  ],
+  "certifications": [
+    "Safe Electric Registered Electrician",
+    "Safe Pass"
+  ]
+}

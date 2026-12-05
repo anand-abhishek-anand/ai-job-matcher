@@ -1,0 +1,39 @@
+{
+  "name": "Omar Haddad",
+  "email": "omar.haddad@example.ae",
+  "phone": "+971 50 555 0147",
+  "location": "Dubai, UAE",
+  "total_years_experience": 6.3,
+  "skills": [
+    "SIEM",
+    "Splunk",
+    "Incident response",
+    "Penetration testing",
+    "Python",
+    "Network security",
+    "ISO 27001"
+  ],
+  "experience": [
+    {
+      "title": "Security Analyst",
+      "company": "Emirates NBD"
+    },
+    {
+      "title": "SOC Analyst",
+      "company": "Help AG"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Khalifa University",
+      "degree": "B.Sc.",
+      "field_of_study": "Information Security",
+      "graduation_year": 2018
+    }
+  ],
+  "certifications": [
+    "CISSP",
+    "CEH",
+    "CompTIA Security+"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Sarah Thompson",
+  "email": "sarah.thompson@example.co.uk",
+  "phone": "07700 900123",
+  "location": "Manchester, UK",
+  "total_years_experience": 9.9,
+  "skills": [
+    "Curriculum design",
+    "Instructional design",
+    "Articulate Storyline",
+    "Moodle",
+    "Data analysis",
+    "Excel"
+  ],
+  "experience": [
+    {
+      "title": "Learning Content Developer",
+      "company": "BrightPath eLearning"
+    },
+    {
+      "title": "Secondary School Teacher (Maths)",
+      "company": "Oakwood Academy"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Manchester",
+      "degree": "PGCE",
+      "field_of_study": "Secondary Mathematics",
+      "graduation_year": 2015
+    },
+    {
+      "institution": "University of Leeds",
+      "degree": "BSc",
+      "field_of_study": "Mathematics",
+      "graduation_year": 2014
+    }
+  ],
+  "certifications": [],
+  "desired_roles": [
+    "Instructional Designer"
+  ]
+}

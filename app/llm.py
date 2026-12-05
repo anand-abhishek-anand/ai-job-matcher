@@ -27,6 +27,15 @@ class LLMRateLimited(RuntimeError):
     pass
 
 
+class LLMUnavailable(RuntimeError):
+    """Gemini could not be reached (DNS, connect or read failure) after retries."""
+
+
+def _is_network_error(e: BaseException) -> bool:
+    # google-genai uses httpx (or its httpx2 fork, depending on version); match either by class name.
+    return any(c.__name__ == "TransportError" for c in type(e).__mro__)
+
+
 def default_model() -> str:
     return get_settings().llm_model or DEFAULT_MODEL
 
@@ -55,6 +64,13 @@ def gemini_call(**kwargs):
                 if e.code == 429:
                     raise LLMRateLimited("Gemini free-tier rate limit reached; try again in a minute.") from e
                 raise
+            time.sleep(delay)
+            delay *= 2
+        except Exception as e:
+            if not _is_network_error(e):
+                raise
+            if attempt == 3:
+                raise LLMUnavailable("Could not reach the Gemini API.") from e
             time.sleep(delay)
             delay *= 2
 

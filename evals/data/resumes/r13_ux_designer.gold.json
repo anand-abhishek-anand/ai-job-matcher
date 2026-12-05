@@ -1,0 +1,36 @@
+{
+  "name": "Lucía Fernández",
+  "email": "lucia.fdz.design@example.es",
+  "phone": "+34 612 555 019",
+  "location": "Madrid, Spain",
+  "total_years_experience": 6.6,
+  "skills": [
+    "Figma",
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "User research",
+    "Prototyping",
+    "Design systems"
+  ],
+  "experience": [
+    {
+      "title": "UX/UI Designer",
+      "company": "Cabify"
+    },
+    {
+      "title": "Graphic Designer",
+      "company": "Estudio Norte"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad Complutense de Madrid",
+      "degree": "Grado en Diseño",
+      "field_of_study": "Design",
+      "graduation_year": 2018
+    }
+  ],
+  "certifications": [
+    "Google UX Design Certificate"
+  ]
+}

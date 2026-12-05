@@ -1,6 +1,7 @@
 """Local embedding + cross-encoder models (ONNX via fastembed, no PyTorch)."""
 from __future__ import annotations
 
+import threading
 from functools import lru_cache
 from typing import Iterable
 
@@ -10,6 +11,10 @@ from app.config import get_settings
 
 # bge models expect this instruction on queries (not on passages).
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+
+# ONNX Runtime already uses every core for one call. Concurrent calls from FastAPI's
+# threadpool oversubscribe the CPU and slow down far more than running them in turn.
+_infer_lock = threading.Lock()
 
 
 @lru_cache
@@ -33,18 +38,22 @@ def warm() -> None:
     rerank("warm up", ["warm up"])
 
 
-def embed_passages(texts: Iterable[str], batch_size: int = 64) -> list[np.ndarray]:
-    return list(_embedder().embed(list(texts), batch_size=batch_size))
+def embed_passages(texts: Iterable[str], batch_size: int | None = None) -> list[np.ndarray]:
+    bs = batch_size or get_settings().embed_batch_size
+    with _infer_lock:
+        return list(_embedder().embed(list(texts), batch_size=bs))
 
 
 def embed_query(text: str) -> np.ndarray:
-    return next(iter(_embedder().embed([QUERY_PREFIX + text])))
+    with _infer_lock:
+        return next(iter(_embedder().embed([QUERY_PREFIX + text])))
 
 
 def rerank(query: str, documents: list[str]) -> list[float]:
     if not documents:
         return []
-    return [float(s) for s in _reranker().rerank(query, documents)]
+    with _infer_lock:
+        return [float(s) for s in _reranker().rerank(query, documents)]
 
 
 def cosine(a: np.ndarray, b: np.ndarray) -> float:
@@ -53,8 +62,11 @@ def cosine(a: np.ndarray, b: np.ndarray) -> float:
     return float(a @ b / denom) if denom else 0.0
 
 
-def job_document(job: dict, max_desc_chars: int = 2000) -> str:
-    """Text used for both passage embeddings and cross-encoder scoring."""
+def job_document(job: dict, max_desc_chars: int | None = None) -> str:
+    """Text used for both passage embeddings and cross-encoder scoring.
+    Default length (embedding text) comes from settings.embed_doc_chars."""
+    if max_desc_chars is None:
+        max_desc_chars = get_settings().embed_doc_chars
     parts = [job.get("title") or ""]
     if job.get("company"):
         parts.append(f"at {job['company']}")

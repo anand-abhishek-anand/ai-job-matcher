@@ -1,0 +1,35 @@
+{
+  "name": "Aisha Khan",
+  "email": "aisha.khan@example.com",
+  "phone": "+1 416-555-0142",
+  "location": "Toronto, ON",
+  "total_years_experience": 5.5,
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "CSS",
+    "Jest",
+    "Figma"
+  ],
+  "experience": [
+    {
+      "title": "Frontend Developer",
+      "company": "Maplewave Media"
+    },
+    {
+      "title": "Junior Web Developer",
+      "company": "Pixel North"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Toronto",
+      "degree": "B.Sc.",
+      "field_of_study": "Computer Science",
+      "graduation_year": 2019
+    }
+  ],
+  "certifications": []
+}

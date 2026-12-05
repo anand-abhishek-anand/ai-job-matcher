@@ -1,0 +1,47 @@
+{
+  "name": "Carlos Mendes",
+  "email": "carlos.mendes@example.com",
+  "phone": "+55 11 95555-0123",
+  "location": "São Paulo, Brazil",
+  "total_years_experience": 9.0,
+  "skills": [
+    "Product management",
+    "Roadmapping",
+    "SQL",
+    "A/B testing",
+    "Jira",
+    "User research",
+    "Stakeholder management"
+  ],
+  "experience": [
+    {
+      "title": "Senior Product Manager",
+      "company": "Pagaleve"
+    },
+    {
+      "title": "Product Manager",
+      "company": "Contaazul"
+    },
+    {
+      "title": "Business Analyst",
+      "company": "Itaú Unibanco"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Fundação Getulio Vargas",
+      "degree": "MBA",
+      "field_of_study": null,
+      "graduation_year": 2019
+    },
+    {
+      "institution": "University of São Paulo",
+      "degree": "B.Eng.",
+      "field_of_study": "Production Engineering",
+      "graduation_year": 2015
+    }
+  ],
+  "certifications": [
+    "Certified Scrum Product Owner (CSPO)"
+  ]
+}

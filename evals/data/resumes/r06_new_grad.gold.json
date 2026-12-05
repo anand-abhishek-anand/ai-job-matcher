@@ -1,0 +1,35 @@
+{
+  "name": "Mei Lin",
+  "email": "mei.lin.sg@example.com",
+  "phone": null,
+  "location": "Singapore",
+  "total_years_experience": 0.0,
+  "skills": [
+    "Python",
+    "pandas",
+    "scikit-learn",
+    "SQL",
+    "Tableau",
+    "Statistics"
+  ],
+  "experience": [
+    {
+      "title": "Data Science Intern",
+      "company": "Shopnest"
+    }
+  ],
+  "education": [
+    {
+      "institution": "National University of Singapore",
+      "degree": "B.Sc.",
+      "field_of_study": "Data Science and Analytics",
+      "graduation_year": 2024
+    }
+  ],
+  "certifications": [
+    "Google Data Analytics Certificate"
+  ],
+  "desired_roles": [
+    "Junior Data Analyst"
+  ]
+}

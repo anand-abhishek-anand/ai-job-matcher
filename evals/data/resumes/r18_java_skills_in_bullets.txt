@@ -1,0 +1,11 @@
+Kenji Watanabe
+Tokyo, Japan / kenji.w@example.jp / +81 90-5555-0134
+
+Senior Software Engineer, Rakuten (Apr 2019 – Mar 2025)
+Built order-management services in Java and Spring Boot backed by MySQL and Redis, deployed on Kubernetes.
+
+Software Engineer, NTT Data (Apr 2016 – Mar 2019)
+Maintained banking batch systems written in Java on Oracle databases.
+
+B.Eng. Information Engineering, Osaka University, 2016
+Oracle Certified Professional, Java SE 11 Developer

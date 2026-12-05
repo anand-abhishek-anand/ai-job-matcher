@@ -1,0 +1,36 @@
+{
+  "name": "Priyanka Sharma",
+  "email": "priyanka.sharma.hr@example.in",
+  "phone": "+91 99999 55512",
+  "location": "Gurugram, Haryana",
+  "total_years_experience": 8.2,
+  "skills": [
+    "Talent acquisition",
+    "HRIS",
+    "Employee relations",
+    "Payroll",
+    "Workday",
+    "Performance management"
+  ],
+  "experience": [
+    {
+      "title": "HR Business Partner",
+      "company": "Zomato"
+    },
+    {
+      "title": "HR Executive",
+      "company": "Genpact"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Symbiosis Institute of Business Management",
+      "degree": "MBA",
+      "field_of_study": "Human Resources",
+      "graduation_year": 2017
+    }
+  ],
+  "certifications": [
+    "SHRM-CP"
+  ]
+}

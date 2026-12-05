@@ -1,0 +1,42 @@
+{
+  "name": "Wei Zhang",
+  "email": "wei.zhang.ml@example.com",
+  "phone": "(206) 555-0110",
+  "location": "Seattle, WA",
+  "total_years_experience": 4.0,
+  "skills": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "NLP",
+    "LLM",
+    "Kubernetes",
+    "MLOps",
+    "SQL"
+  ],
+  "experience": [
+    {
+      "title": "Machine Learning Engineer",
+      "company": "Nimbus AI"
+    },
+    {
+      "title": "Applied Scientist Intern",
+      "company": "Amazon"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Washington",
+      "degree": "Ph.D.",
+      "field_of_study": "Computer Science",
+      "graduation_year": 2021
+    },
+    {
+      "institution": "Tsinghua University",
+      "degree": "B.S.",
+      "field_of_study": "Computer Science",
+      "graduation_year": 2015
+    }
+  ],
+  "certifications": []
+}
