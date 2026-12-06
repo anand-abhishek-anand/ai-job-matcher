@@ -83,19 +83,7 @@ Methodology notes (worth knowing if an interviewer asks):
 
 Unit tests (no DB or API key needed): `pip install -r requirements-dev.txt && pytest`.
 
-## Deploy to Render
 
-1. Push this repo to GitHub.
-2. In Render, choose **New → Blueprint** and select the repo. `render.yaml` creates the web service and a
-   Postgres database (pgvector is available on Render Postgres).
-3. Set `GEMINI_API_KEY` in the service's environment.
-4. Load jobs from your machine into Render's database using its **External Database URL**:
-   ```bash
-   docker compose run --rm -e DATABASE_URL="<external url>" app python -m app.ingest load --csv data/postings.csv --limit 20000
-   ```
-
-The free instance has 512 MB of RAM. The ONNX models use about 250 MB, which is why the app uses
-fastembed instead of PyTorch. Free instances also sleep when idle, so the first request after a sleep is slow.
 
 ## Configuration
 
